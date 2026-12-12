@@ -49,3 +49,32 @@ export function formatDate(isoDate, locale = "en-SG") {
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-SG").format(value);
 }
+
+function isoDayNumber(isoDate) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return Date.UTC(year, month - 1, day) / 86_400_000;
+}
+
+export function calculateHydrationStreak(drinks, benchmarkMl = 900) {
+  const dailyEntries = Object.entries(buildDailyTotals(drinks))
+    .map(([date, amountMl]) => ({ date, amountMl, dayNumber: isoDayNumber(date) }))
+    .sort((left, right) => left.dayNumber - right.dayNumber);
+
+  let run = 0;
+  let longestStreak = 0;
+  let previousDay = null;
+
+  dailyEntries.forEach((entry) => {
+    if (previousDay !== null && entry.dayNumber !== previousDay + 1) run = 0;
+    run = entry.amountMl >= benchmarkMl ? run + 1 : 0;
+    longestStreak = Math.max(longestStreak, run);
+    previousDay = entry.dayNumber;
+  });
+
+  return {
+    currentStreak: run,
+    longestStreak,
+    benchmarkMl,
+    latestDate: dailyEntries.at(-1)?.date ?? null
+  };
+}

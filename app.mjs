@@ -1,4 +1,4 @@
-import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import { calculateHydrationStreak, calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
 
 const rows = document.querySelector("#drink-rows");
 
@@ -34,5 +34,15 @@ function renderRows(drinks) {
   );
 }
 
+function renderStreak(drinks) {
+  const streak = calculateHydrationStreak(drinks);
+  const currentLabel = `${streak.currentStreak} ${streak.currentStreak === 1 ? "day" : "days"}`;
+  const longestLabel = `${streak.longestStreak} ${streak.longestStreak === 1 ? "day" : "days"}`;
+  document.querySelector("#current-streak").textContent = currentLabel;
+  document.querySelector("#longest-streak").textContent = longestLabel;
+  document.querySelector("#streak-status").textContent = `Current hydration streak: ${currentLabel}. Longest hydration streak: ${longestLabel}.`;
+}
+
 renderSummary(sampleDrinks);
 renderRows(sampleDrinks);
+renderStreak(sampleDrinks);
