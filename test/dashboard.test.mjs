@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import {
+  buildDailyTotals,
+  calculateSummary,
+  filterDrinksByType,
+  formatDate,
+  formatNumber,
+  getDrinkTypes,
+  sampleDrinks
+} from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +55,21 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("drink types are unique and alphabetically ordered", () => {
+  const types = getDrinkTypes([
+    { drink: "Water" },
+    { drink: "Coffee" },
+    { drink: "Water" }
+  ]);
+
+  assert.deepEqual(types, ["Coffee", "Water"]);
+});
+
+test("drink filtering keeps matching entries and supports all", () => {
+  const entries = [{ drink: "Water" }, { drink: "Coffee" }, { drink: "Water" }];
+
+  assert.equal(filterDrinksByType(entries, "Water").length, 2);
+  assert.equal(filterDrinksByType(entries, "all").length, 3);
 });
