@@ -45,6 +45,23 @@
         </article>
       </section>
 
+      <section class="panel goal-panel" aria-labelledby="goal-title">
+        <div>
+          <p class="eyebrow">Personal target</p>
+          <h2 id="goal-title">Daily hydration goal</h2>
+          <p id="goal-status" class="goal-status" aria-live="polite"></p>
+          <progress id="goal-progress" max="100" value="0">0%</progress>
+        </div>
+        <form id="goal-form" class="goal-form">
+          <label for="goal-input">Target in millilitres</label>
+          <div>
+            <input id="goal-input" name="goal" type="number" min="500" max="5000" step="100" inputmode="numeric" />
+            <button type="submit">Save target</button>
+          </div>
+          <small>Saved only in this browser.</small>
+        </form>
+      </section>
+
       <section class="panel log-panel" aria-labelledby="log-title">
         <div class="panel-heading">
           <div>
