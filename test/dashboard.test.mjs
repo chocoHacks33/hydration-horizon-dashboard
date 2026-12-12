@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import {
+  buildDailyTotals,
+  calculateHydrationStreak,
+  calculateSummary,
+  formatDate,
+  formatNumber,
+  sampleDrinks
+} from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +54,29 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("hydration streaks group unordered entries and count consecutive dates", () => {
+  const result = calculateHydrationStreak([
+    { date: "2026-12-12", amountMl: 950 },
+    { date: "2026-12-10", amountMl: 500 },
+    { date: "2026-12-11", amountMl: 900 },
+    { date: "2026-12-10", amountMl: 450 }
+  ], 900);
+
+  assert.equal(result.currentStreak, 3);
+  assert.equal(result.longestStreak, 3);
+  assert.equal(result.latestDate, "2026-12-12");
+});
+
+test("a missed benchmark or calendar gap resets the current streak", () => {
+  const result = calculateHydrationStreak([
+    { date: "2026-12-07", amountMl: 900 },
+    { date: "2026-12-08", amountMl: 1000 },
+    { date: "2026-12-10", amountMl: 950 },
+    { date: "2026-12-11", amountMl: 400 }
+  ], 900);
+
+  assert.equal(result.currentStreak, 0);
+  assert.equal(result.longestStreak, 2);
 });

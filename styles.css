@@ -168,6 +168,64 @@ h2 {
   padding: 1.4rem;
 }
 
+.streak-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(130deg, rgba(255, 255, 255, 0.96), rgba(244, 200, 115, 0.18));
+}
+
+.streak-panel p:not(.eyebrow):not(.sr-status) {
+  max-width: 580px;
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.streak-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(145px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.streak-stats div {
+  padding: 1rem;
+  border: 1px solid rgba(40, 102, 91, 0.15);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.streak-stats dt {
+  margin-bottom: 0.45rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.streak-stats dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .panel-heading {
   display: flex;
   align-items: end;
@@ -237,6 +295,17 @@ footer {
   .site-header {
     align-items: start;
     flex-direction: column;
+  }
+
+  .streak-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .streak-stats {
+    width: 100%;
+    grid-template-columns: 1fr;
   }
 }
 
