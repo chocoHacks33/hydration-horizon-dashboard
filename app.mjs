@@ -1,6 +1,7 @@
-import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import { buildDrinkCsv, calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
 
 const rows = document.querySelector("#drink-rows");
+const exportButton = document.querySelector("#export-csv");
 
 function renderSummary(drinks) {
   const summary = calculateSummary(drinks);
@@ -33,6 +34,21 @@ function renderRows(drinks) {
     })
   );
 }
+
+function downloadCsv() {
+  const csv = buildDrinkCsv(sampleDrinks);
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "hydration-horizon-log.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  document.querySelector("#log-summary").textContent = `${sampleDrinks.length} entries exported as CSV`;
+}
+
+exportButton.addEventListener("click", downloadCsv);
 
 renderSummary(sampleDrinks);
 renderRows(sampleDrinks);

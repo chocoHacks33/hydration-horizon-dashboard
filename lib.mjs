@@ -49,3 +49,27 @@ export function formatDate(isoDate, locale = "en-SG") {
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-SG").format(value);
 }
+
+export function neutralizeSpreadsheetFormula(value) {
+  const text = String(value ?? "");
+  return /^[\t\r ]*[=+\-@]/.test(text) ? `'${text}` : text;
+}
+
+function toCsvCell(value) {
+  const safeValue = neutralizeSpreadsheetFormula(value);
+  return /[",\r\n]/.test(safeValue) ? `"${safeValue.replaceAll('"', '""')}"` : safeValue;
+}
+
+export function buildDrinkCsv(drinks) {
+  const header = ["Date", "Time", "Drink", "Amount (ml)", "Caffeine (mg)", "Note"];
+  const rows = drinks.map((entry) => [
+    entry.date,
+    entry.time,
+    entry.drink,
+    entry.amountMl,
+    entry.caffeineMg,
+    entry.note
+  ]);
+
+  return [header, ...rows].map((row) => row.map(toCsvCell).join(",")).join("\r\n") + "\r\n";
+}
