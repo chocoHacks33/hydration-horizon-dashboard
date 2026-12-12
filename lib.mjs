@@ -49,3 +49,23 @@ export function formatDate(isoDate, locale = "en-SG") {
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-SG").format(value);
 }
+
+export function normalizeDailyGoal(value, fallback = 2000) {
+  if (value === null || value === undefined || value === "") return fallback;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.min(5000, Math.max(500, Math.round(parsed / 100) * 100));
+}
+
+export function calculateGoalStatus(drinks, dailyGoalMl) {
+  const totals = Object.values(buildDailyTotals(drinks));
+  const totalMl = totals.reduce((sum, amount) => sum + amount, 0);
+  const averageMl = totals.length === 0 ? 0 : Math.round(totalMl / totals.length);
+
+  return {
+    daysMet: totals.filter((amount) => amount >= dailyGoalMl).length,
+    loggedDays: totals.length,
+    averageMl,
+    averagePercent: dailyGoalMl <= 0 ? 0 : Math.round((averageMl / dailyGoalMl) * 100)
+  };
+}

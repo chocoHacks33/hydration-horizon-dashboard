@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import {
+  buildDailyTotals,
+  calculateGoalStatus,
+  calculateSummary,
+  formatDate,
+  formatNumber,
+  normalizeDailyGoal,
+  sampleDrinks
+} from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +55,27 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("daily goals are rounded and kept within useful limits", () => {
+  assert.equal(normalizeDailyGoal(2349), 2300);
+  assert.equal(normalizeDailyGoal(100), 500);
+  assert.equal(normalizeDailyGoal(9000), 5000);
+  assert.equal(normalizeDailyGoal(null), 2000);
+  assert.equal(normalizeDailyGoal("not-a-number"), 2000);
+});
+
+test("goal status counts successful days and average progress", () => {
+  const status = calculateGoalStatus([
+    { date: "2026-12-10", amountMl: 700 },
+    { date: "2026-12-10", amountMl: 500 },
+    { date: "2026-12-11", amountMl: 800 }
+  ], 1000);
+
+  assert.deepEqual(status, {
+    daysMet: 1,
+    loggedDays: 2,
+    averageMl: 1000,
+    averagePercent: 100
+  });
 });
