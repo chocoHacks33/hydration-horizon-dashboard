@@ -49,3 +49,9 @@ export function formatDate(isoDate, locale = "en-SG") {
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-SG").format(value);
 }
+
+export function buildDailySeries(drinks) {
+  return Object.entries(buildDailyTotals(drinks))
+    .sort(([leftDate], [rightDate]) => leftDate.localeCompare(rightDate))
+    .map(([date, amountMl]) => ({ date, amountMl }));
+}

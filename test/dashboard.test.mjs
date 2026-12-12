@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import {
+  buildDailySeries,
+  buildDailyTotals,
+  calculateSummary,
+  formatDate,
+  formatNumber,
+  sampleDrinks
+} from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +54,19 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("daily chart series combines entries and sorts dates", () => {
+  const series = buildDailySeries([
+    { date: "2026-12-12", amountMl: 400 },
+    { date: "2026-12-10", amountMl: 700 },
+    { date: "2026-12-12", amountMl: 350 },
+    { date: "2026-12-11", amountMl: 900 }
+  ]);
+
+  assert.deepEqual(series, [
+    { date: "2026-12-10", amountMl: 700 },
+    { date: "2026-12-11", amountMl: 900 },
+    { date: "2026-12-12", amountMl: 750 }
+  ]);
 });
