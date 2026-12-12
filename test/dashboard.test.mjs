@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import {
+  buildDailyTotals,
+  buildDrinkCsv,
+  calculateSummary,
+  formatDate,
+  formatNumber,
+  neutralizeSpreadsheetFormula,
+  sampleDrinks
+} from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +55,25 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("spreadsheet formula markers are neutralized even after whitespace", () => {
+  assert.equal(neutralizeSpreadsheetFormula("=1+1"), "'=1+1");
+  assert.equal(neutralizeSpreadsheetFormula("  @SUM(A1)"), "'  @SUM(A1)");
+  assert.equal(neutralizeSpreadsheetFormula("After a walk"), "After a walk");
+});
+
+test("CSV export escapes quotes and protects user-authored cells", () => {
+  const csv = buildDrinkCsv([{
+    date: "2026-12-12",
+    time: "09:00",
+    drink: "Water",
+    amountMl: 500,
+    caffeineMg: 0,
+    note: '=HYPERLINK("https://example.com","tap")'
+  }]);
+
+  assert.match(csv, /^Date,Time,Drink,Amount \(ml\),Caffeine \(mg\),Note\r\n/);
+  assert.match(csv, /"'=HYPERLINK\(""https:\/\/example.com"",""tap""\)"/);
+  assert.ok(csv.endsWith("\r\n"));
 });

@@ -182,6 +182,34 @@ h2 {
   font-size: 0.9rem;
 }
 
+.panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.secondary-button {
+  min-height: 2.65rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--mint-dark);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--mint-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.secondary-button:hover {
+  background: var(--wash);
+}
+
+.secondary-button:focus-visible {
+  outline: 3px solid rgba(63, 140, 124, 0.35);
+  outline-offset: 2px;
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -258,6 +286,12 @@ footer {
   }
 
   .panel-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .panel-actions {
+    width: 100%;
     align-items: start;
     flex-direction: column;
   }
