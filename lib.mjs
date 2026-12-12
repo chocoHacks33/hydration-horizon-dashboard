@@ -49,3 +49,12 @@ export function formatDate(isoDate, locale = "en-SG") {
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-SG").format(value);
 }
+
+export function getDrinkTypes(drinks) {
+  return [...new Set(drinks.map((entry) => entry.drink))].sort((left, right) => left.localeCompare(right));
+}
+
+export function filterDrinksByType(drinks, drinkType) {
+  if (!drinkType || drinkType === "all") return drinks;
+  return drinks.filter((entry) => entry.drink === drinkType);
+}

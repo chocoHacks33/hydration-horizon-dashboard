@@ -51,7 +51,15 @@
             <p class="eyebrow">Detailed log</p>
             <h2 id="log-title">This week’s drinks</h2>
           </div>
-          <p id="log-summary" class="panel-note"></p>
+          <div class="panel-heading__actions">
+            <label class="filter-control" for="drink-filter">
+              <span>Drink type</span>
+              <select id="drink-filter">
+                <option value="all">All drinks</option>
+              </select>
+            </label>
+            <p id="log-summary" class="panel-note" aria-live="polite"></p>
+          </div>
         </div>
         <div class="table-wrap">
           <table>

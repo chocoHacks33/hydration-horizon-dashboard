@@ -1,6 +1,14 @@
-import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import {
+  calculateSummary,
+  filterDrinksByType,
+  formatDate,
+  formatNumber,
+  getDrinkTypes,
+  sampleDrinks
+} from "./lib.mjs";
 
 const rows = document.querySelector("#drink-rows");
+const drinkFilter = document.querySelector("#drink-filter");
 
 function renderSummary(drinks) {
   const summary = calculateSummary(drinks);
@@ -34,5 +42,18 @@ function renderRows(drinks) {
   );
 }
 
-renderSummary(sampleDrinks);
-renderRows(sampleDrinks);
+function renderDashboard() {
+  const visibleDrinks = filterDrinksByType(sampleDrinks, drinkFilter.value);
+  renderSummary(visibleDrinks);
+  renderRows(visibleDrinks);
+}
+
+getDrinkTypes(sampleDrinks).forEach((drinkType) => {
+  const option = document.createElement("option");
+  option.value = drinkType;
+  option.textContent = drinkType;
+  drinkFilter.append(option);
+});
+
+drinkFilter.addEventListener("change", renderDashboard);
+renderDashboard();
