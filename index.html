@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A calm dashboard for reviewing hydration and caffeine patterns." />
+    <title>Hydration Horizon</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to dashboard</a>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Personal wellness dashboard</p>
+        <h1>Hydration Horizon</h1>
+        <p class="intro">A simple view of what you drank, when you drank it, and how the week is shaping up.</p>
+      </div>
+      <div class="week-chip" aria-label="Current sample period">
+        <span>Sample week</span>
+        <strong>6–12 Dec</strong>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="stats-grid" aria-label="Weekly hydration summary">
+        <article class="stat-card stat-card--primary">
+          <span>Total intake</span>
+          <strong id="total-intake">0 ml</strong>
+          <small>Across the sample week</small>
+        </article>
+        <article class="stat-card">
+          <span>Daily average</span>
+          <strong id="daily-average">0 ml</strong>
+          <small>On logged days</small>
+        </article>
+        <article class="stat-card">
+          <span>Caffeine</span>
+          <strong id="caffeine-total">0 mg</strong>
+          <small>Tea and coffee combined</small>
+        </article>
+        <article class="stat-card">
+          <span>Drinks logged</span>
+          <strong id="log-count">0</strong>
+          <small>Individual entries</small>
+        </article>
+      </section>
+
+      <section class="panel log-panel" aria-labelledby="log-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Detailed log</p>
+            <h2 id="log-title">This week’s drinks</h2>
+          </div>
+          <p id="log-summary" class="panel-note"></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Time</th>
+                <th scope="col">Drink</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Caffeine</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody id="drink-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Sample data stays in your browser. Built as a lightweight planning aid.</p>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
