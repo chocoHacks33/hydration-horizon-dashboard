@@ -16,16 +16,17 @@ function renderRows(drinks) {
     ...drinks.map((entry) => {
       const row = document.createElement("tr");
       const values = [
-        formatDate(entry.date),
-        entry.time,
-        entry.drink,
-        `${formatNumber(entry.amountMl)} ml`,
-        `${formatNumber(entry.caffeineMg)} mg`,
-        entry.note
+        ["Date", formatDate(entry.date)],
+        ["Time", entry.time],
+        ["Drink", entry.drink],
+        ["Amount", `${formatNumber(entry.amountMl)} ml`],
+        ["Caffeine", `${formatNumber(entry.caffeineMg)} mg`],
+        ["Note", entry.note]
       ];
 
-      values.forEach((value) => {
+      values.forEach(([label, value]) => {
         const cell = document.createElement("td");
+        cell.dataset.label = label;
         cell.textContent = value;
         row.append(cell);
       });
