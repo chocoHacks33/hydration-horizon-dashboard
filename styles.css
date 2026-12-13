@@ -99,6 +99,34 @@ h2 {
   box-shadow: 0 16px 32px rgba(35, 86, 76, 0.08);
 }
 
+.header-actions {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+}
+
+.header-actions button {
+  min-height: 2.7rem;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--mint-dark);
+  border-radius: 0.7rem;
+  background: var(--mint-dark);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.header-actions button:hover {
+  background: var(--ink);
+}
+
+.header-actions button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mint) 35%, transparent);
+  outline-offset: 3px;
+}
+
 .week-chip span,
 .week-chip strong {
   display: block;
@@ -260,5 +288,94 @@ footer {
   .panel-heading {
     align-items: start;
     flex-direction: column;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    min-width: 0;
+    background: #fff;
+    color: #000;
+    font-size: 10pt;
+  }
+
+  .skip-link,
+  .header-actions button,
+  footer {
+    display: none;
+  }
+
+  .site-header,
+  main {
+    width: 100%;
+  }
+
+  .site-header {
+    padding: 0 0 8mm;
+  }
+
+  h1 {
+    font-size: 28pt;
+  }
+
+  .intro {
+    font-size: 10pt;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+  }
+
+  .stat-card,
+  .panel,
+  .week-chip {
+    border-color: #bbb;
+    background: #fff;
+    box-shadow: none;
+    color: #000;
+    break-inside: avoid;
+  }
+
+  .stat-card {
+    min-height: 0;
+    padding: 4mm;
+  }
+
+  .stat-card span {
+    margin-bottom: 5mm;
+  }
+
+  .panel {
+    padding: 4mm;
+  }
+
+  th,
+  td {
+    padding: 2.5mm 3mm;
+    border-color: #ccc;
+    font-size: 8.5pt;
+  }
+
+  th {
+    background: #f1f1f1;
+    color: #000;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
   }
 }
