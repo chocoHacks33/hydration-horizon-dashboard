@@ -37,6 +37,22 @@ export function calculateSummary(drinks) {
   };
 }
 
+export function calculateCaffeineTiming(drinks, cutoff = "14:00") {
+  const caffeinatedDrinks = drinks.filter((entry) => entry.caffeineMg > 0);
+  const lateDrinks = caffeinatedDrinks.filter((entry) => entry.time >= cutoff);
+  const latestTime = caffeinatedDrinks.reduce(
+    (latest, entry) => (entry.time > latest ? entry.time : latest),
+    ""
+  );
+
+  return {
+    caffeinatedDrinkCount: caffeinatedDrinks.length,
+    lateDrinkCount: lateDrinks.length,
+    lateCaffeineMg: lateDrinks.reduce((sum, entry) => sum + entry.caffeineMg, 0),
+    latestTime: latestTime || null
+  };
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {
