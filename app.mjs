@@ -1,4 +1,4 @@
-import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import { calculateCaffeineTiming, calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
 
 const rows = document.querySelector("#drink-rows");
 
@@ -34,5 +34,15 @@ function renderRows(drinks) {
   );
 }
 
+function renderCaffeineTiming(drinks) {
+  const timing = calculateCaffeineTiming(drinks);
+  document.querySelector("#late-caffeine-total").textContent = `${formatNumber(timing.lateCaffeineMg)} mg`;
+  document.querySelector("#late-caffeine-note").textContent = timing.lateDrinkCount === 0
+    ? "No caffeinated drinks were logged at or after 2:00 pm."
+    : `${timing.lateDrinkCount} of ${timing.caffeinatedDrinkCount} caffeinated drinks were logged at or after 2:00 pm.`;
+  document.querySelector("#latest-caffeine-time").textContent = timing.latestTime ?? "None";
+}
+
 renderSummary(sampleDrinks);
 renderRows(sampleDrinks);
+renderCaffeineTiming(sampleDrinks);

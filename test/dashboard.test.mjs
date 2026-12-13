@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import { buildDailyTotals, calculateCaffeineTiming, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +47,26 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("calculateCaffeineTiming summarizes drinks at and after the cutoff", () => {
+  const timing = calculateCaffeineTiming([
+    { time: "09:00", caffeineMg: 80 },
+    { time: "14:00", caffeineMg: 35 },
+    { time: "16:30", caffeineMg: 45 },
+    { time: "18:00", caffeineMg: 0 }
+  ]);
+
+  assert.deepEqual(timing, {
+    caffeinatedDrinkCount: 3,
+    lateDrinkCount: 2,
+    lateCaffeineMg: 80,
+    latestTime: "16:30"
+  });
+  assert.deepEqual(calculateCaffeineTiming([]), {
+    caffeinatedDrinkCount: 0,
+    lateDrinkCount: 0,
+    lateCaffeineMg: 0,
+    latestTime: null
+  });
 });
