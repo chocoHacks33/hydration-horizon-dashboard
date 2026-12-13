@@ -182,6 +182,40 @@ h2 {
   font-size: 0.9rem;
 }
 
+.log-controls {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) auto;
+  gap: 0.3rem 0.75rem;
+}
+
+.log-controls label {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.log-controls input {
+  grid-row: 2;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.log-controls input:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mint) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.log-controls .panel-note {
+  align-self: center;
+  grid-column: 2;
+  grid-row: 2;
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -222,6 +256,12 @@ tbody tr:hover {
   background: #f8fcfb;
 }
 
+.empty-row td {
+  padding: 2.5rem 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
 footer {
   padding: 1.5rem 0 3rem;
   color: var(--muted);
@@ -260,5 +300,15 @@ footer {
   .panel-heading {
     align-items: start;
     flex-direction: column;
+  }
+
+  .log-controls {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .log-controls .panel-note {
+    grid-column: 1;
+    grid-row: 3;
   }
 }
