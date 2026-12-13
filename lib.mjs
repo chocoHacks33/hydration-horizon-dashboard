@@ -37,6 +37,21 @@ export function calculateSummary(drinks) {
   };
 }
 
+export function sortDrinks(drinks, order = "chronological") {
+  const comparisons = {
+    chronological: (left, right) => `${left.date}T${left.time}`.localeCompare(`${right.date}T${right.time}`),
+    newest: (left, right) => `${right.date}T${right.time}`.localeCompare(`${left.date}T${left.time}`),
+    "amount-desc": (left, right) => right.amountMl - left.amountMl,
+    "caffeine-desc": (left, right) => right.caffeineMg - left.caffeineMg
+  };
+  const compare = comparisons[order] ?? comparisons.chronological;
+
+  return drinks
+    .map((drink, index) => ({ drink, index }))
+    .sort((left, right) => compare(left.drink, right.drink) || left.index - right.index)
+    .map(({ drink }) => drink);
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {

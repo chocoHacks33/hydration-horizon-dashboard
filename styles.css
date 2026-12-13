@@ -182,6 +182,33 @@ h2 {
   font-size: 0.9rem;
 }
 
+.log-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.log-controls label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.log-controls select {
+  min-height: 2.5rem;
+  padding: 0.45rem 2.2rem 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.log-controls select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mint) 35%, transparent);
+  outline-offset: 2px;
+}
+
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -258,6 +285,11 @@ footer {
   }
 
   .panel-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .log-controls {
     align-items: start;
     flex-direction: column;
   }

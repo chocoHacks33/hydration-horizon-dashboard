@@ -51,7 +51,16 @@
             <p class="eyebrow">Detailed log</p>
             <h2 id="log-title">This week’s drinks</h2>
           </div>
-          <p id="log-summary" class="panel-note"></p>
+          <div class="log-controls">
+            <p id="log-summary" class="panel-note"></p>
+            <label for="log-sort">Sort log</label>
+            <select id="log-sort">
+              <option value="chronological">Oldest first</option>
+              <option value="newest">Newest first</option>
+              <option value="amount-desc">Largest amount</option>
+              <option value="caffeine-desc">Most caffeine</option>
+            </select>
+          </div>
         </div>
         <div class="table-wrap">
           <table>

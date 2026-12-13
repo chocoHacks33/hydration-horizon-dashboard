@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks, sortDrinks } from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +47,18 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("sortDrinks supports useful log orders without mutating input", () => {
+  const drinks = [
+    { id: 1, date: "2026-12-12", time: "09:00", amountMl: 250, caffeineMg: 80 },
+    { id: 2, date: "2026-12-11", time: "16:00", amountMl: 700, caffeineMg: 0 },
+    { id: 3, date: "2026-12-12", time: "08:00", amountMl: 400, caffeineMg: 35 }
+  ];
+
+  assert.deepEqual(sortDrinks(drinks, "chronological").map(({ id }) => id), [2, 3, 1]);
+  assert.deepEqual(sortDrinks(drinks, "newest").map(({ id }) => id), [1, 3, 2]);
+  assert.deepEqual(sortDrinks(drinks, "amount-desc").map(({ id }) => id), [2, 3, 1]);
+  assert.deepEqual(sortDrinks(drinks, "caffeine-desc").map(({ id }) => id), [1, 3, 2]);
+  assert.deepEqual(drinks.map(({ id }) => id), [1, 2, 3]);
 });

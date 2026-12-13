@@ -1,6 +1,7 @@
-import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import { calculateSummary, formatDate, formatNumber, sampleDrinks, sortDrinks } from "./lib.mjs";
 
 const rows = document.querySelector("#drink-rows");
+const sortSelect = document.querySelector("#log-sort");
 
 function renderSummary(drinks) {
   const summary = calculateSummary(drinks);
@@ -35,4 +36,8 @@ function renderRows(drinks) {
 }
 
 renderSummary(sampleDrinks);
-renderRows(sampleDrinks);
+renderRows(sortDrinks(sampleDrinks, sortSelect.value));
+
+sortSelect.addEventListener("change", () => {
+  renderRows(sortDrinks(sampleDrinks, sortSelect.value));
+});
