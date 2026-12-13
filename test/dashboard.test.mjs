@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildDailyTotals, calculateSummary, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
+import { buildDailyTotals, calculateSummary, filterDrinks, formatDate, formatNumber, sampleDrinks } from "../lib.mjs";
 
 test("calculateSummary totals intake and caffeine", () => {
   const summary = calculateSummary([
@@ -47,4 +47,17 @@ test("buildDailyTotals groups entries by ISO date", () => {
 test("date and number formatters produce readable labels", () => {
   assert.match(formatDate("2026-12-12"), /12 Dec/);
   assert.equal(formatNumber(12345), "12,345");
+});
+
+test("filterDrinks searches drink names and notes case-insensitively", () => {
+  const drinks = [
+    { drink: "Water", note: "Desk bottle" },
+    { drink: "Coffee", note: "With breakfast" },
+    { drink: "Green tea", note: "Afternoon break" }
+  ];
+
+  assert.deepEqual(filterDrinks(drinks, "COFFEE"), [drinks[1]]);
+  assert.deepEqual(filterDrinks(drinks, "afternoon"), [drinks[2]]);
+  assert.deepEqual(filterDrinks(drinks, "  "), drinks);
+  assert.deepEqual(filterDrinks(drinks, "juice"), []);
 });

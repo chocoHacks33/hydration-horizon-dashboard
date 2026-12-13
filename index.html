@@ -51,7 +51,11 @@
             <p class="eyebrow">Detailed log</p>
             <h2 id="log-title">This week’s drinks</h2>
           </div>
-          <p id="log-summary" class="panel-note"></p>
+          <div class="log-controls">
+            <label for="log-search">Search drinks and notes</label>
+            <input id="log-search" type="search" placeholder="Try coffee or refill" autocomplete="off" />
+            <p id="log-summary" class="panel-note" aria-live="polite"></p>
+          </div>
         </div>
         <div class="table-wrap">
           <table>

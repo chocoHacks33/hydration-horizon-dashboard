@@ -37,6 +37,15 @@ export function calculateSummary(drinks) {
   };
 }
 
+export function filterDrinks(drinks, query) {
+  const normalizedQuery = query.trim().toLocaleLowerCase("en");
+  if (!normalizedQuery) return [...drinks];
+
+  return drinks.filter((entry) =>
+    [entry.drink, entry.note].some((value) => value.toLocaleLowerCase("en").includes(normalizedQuery))
+  );
+}
+
 export function formatDate(isoDate, locale = "en-SG") {
   const [year, month, day] = isoDate.split("-").map(Number);
   return new Intl.DateTimeFormat(locale, {
