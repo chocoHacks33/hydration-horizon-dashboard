@@ -36,3 +36,7 @@ function renderRows(drinks) {
 
 renderSummary(sampleDrinks);
 renderRows(sampleDrinks);
+
+document.querySelector("#print-report").addEventListener("click", () => {
+  window.print();
+});
