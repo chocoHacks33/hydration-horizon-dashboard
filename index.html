@@ -26,7 +26,12 @@
         <article class="stat-card stat-card--primary">
           <span>Total intake</span>
           <strong id="total-intake">0 ml</strong>
-          <small>Across the sample week</small>
+          <small id="morning-volume"></small>
+          <script type="module">
+            import { sampleDrinks } from "./lib.mjs";
+            import { morningVolume as describe } from "./morning-volume.mjs";
+            document.querySelector("#morning-volume").textContent = describe(sampleDrinks);
+          </script>
         </article>
         <article class="stat-card">
           <span>Daily average</span>
