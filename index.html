@@ -31,7 +31,12 @@
         <article class="stat-card">
           <span>Daily average</span>
           <strong id="daily-average">0 ml</strong>
-          <small>On logged days</small>
+          <small id="intake-range"></small>
+          <script type="module">
+            import { sampleDrinks } from "./lib.mjs";
+            import { intakeRange as describe } from "./intake-range.mjs";
+            document.querySelector("#intake-range").textContent = describe(sampleDrinks);
+          </script>
         </article>
         <article class="stat-card">
           <span>Caffeine</span>
