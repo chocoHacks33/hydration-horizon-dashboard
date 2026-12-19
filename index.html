@@ -41,7 +41,12 @@
         <article class="stat-card">
           <span>Drinks logged</span>
           <strong id="log-count">0</strong>
-          <small>Individual entries</small>
+          <small id="median-serving"></small>
+          <script type="module">
+            import { sampleDrinks } from "./lib.mjs";
+            import { medianServing as describe } from "./median-serving.mjs";
+            document.querySelector("#median-serving").textContent = describe(sampleDrinks);
+          </script>
         </article>
       </section>
 
