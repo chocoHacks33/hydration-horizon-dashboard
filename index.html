@@ -36,7 +36,12 @@
         <article class="stat-card">
           <span>Caffeine</span>
           <strong id="caffeine-total">0 mg</strong>
-          <small>Tea and coffee combined</small>
+          <small id="caffeine-days"></small>
+          <script type="module">
+            import { sampleDrinks } from "./lib.mjs";
+            import { caffeineDays as describe } from "./caffeine-days.mjs";
+            document.querySelector("#caffeine-days").textContent = describe(sampleDrinks);
+          </script>
         </article>
         <article class="stat-card">
           <span>Drinks logged</span>
