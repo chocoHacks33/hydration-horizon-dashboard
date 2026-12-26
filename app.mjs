@@ -1,8 +1,10 @@
 import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import { singleDays } from "./single-days.mjs";
 
 const rows = document.querySelector("#drink-rows");
 
 function renderSummary(drinks) {
+  document.querySelector("#single-days").textContent = singleDays(drinks);
   const summary = calculateSummary(drinks);
   document.querySelector("#total-intake").textContent = `${formatNumber(summary.totalMl)} ml`;
   document.querySelector("#daily-average").textContent = `${formatNumber(summary.dailyAverageMl)} ml`;
