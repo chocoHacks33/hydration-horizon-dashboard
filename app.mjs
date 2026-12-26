@@ -1,8 +1,10 @@
 import { calculateSummary, formatDate, formatNumber, sampleDrinks } from "./lib.mjs";
+import { peakCaffeine } from "./peak-caffeine.mjs";
 
 const rows = document.querySelector("#drink-rows");
 
 function renderSummary(drinks) {
+  document.querySelector("#peak-caffeine").textContent = peakCaffeine(drinks);
   const summary = calculateSummary(drinks);
   document.querySelector("#total-intake").textContent = `${formatNumber(summary.totalMl)} ml`;
   document.querySelector("#daily-average").textContent = `${formatNumber(summary.dailyAverageMl)} ml`;
