@@ -1,7 +1,7 @@
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
-import { extname, resolve, sep } from "node:path";
+import { extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
@@ -13,15 +13,29 @@ const contentTypes = {
   ".mjs": "text/javascript; charset=utf-8"
 };
 
-const server = createServer(async (request, response) => {
-  const requestPath = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
-  const relativePath = requestPath === "/" ? "index.html" : requestPath.replace(/^\/+/, "");
-  const filePath = resolve(root, relativePath);
+const assets = new Map([
+  ["/", "index.html"],
+  ["/index.html", "index.html"],
+  ["/styles.css", "styles.css"],
+  ["/app.mjs", "app.mjs"],
+  ["/lib.mjs", "lib.mjs"]
+]);
 
-  if (filePath !== root && !filePath.startsWith(`${root}${sep}`)) {
-    response.writeHead(403).end("Forbidden");
+const server = createServer(async (request, response) => {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
+  } catch {
+    response.writeHead(400).end("Bad request");
     return;
   }
+
+  const asset = assets.get(pathname);
+  if (!asset) {
+    response.writeHead(404).end("Not found");
+    return;
+  }
+  const filePath = resolve(root, asset);
 
   try {
     const details = await stat(filePath);
@@ -37,5 +51,5 @@ const server = createServer(async (request, response) => {
 });
 
 server.listen(port, () => {
-  console.log(`Hydration Horizon is running at http://localhost:${port}`);
+  console.log(`Hydration Horizon is running at http://localhost:${server.address().port}`);
 });
