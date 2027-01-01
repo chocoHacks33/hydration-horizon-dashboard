@@ -36,3 +36,10 @@ function renderRows(drinks) {
 
 renderSummary(sampleDrinks);
 renderRows(sampleDrinks);
+
+import { everydayDrinks } from "./lib.mjs";
+
+const regular = everydayDrinks(sampleDrinks);
+document.querySelector("#regular-drinks").textContent = regular.length
+  ? "Every logged day: " + regular.join(", ")
+  : "No drink logged every day";

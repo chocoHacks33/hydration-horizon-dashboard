@@ -49,3 +49,18 @@ export function formatDate(isoDate, locale = "en-SG") {
 export function formatNumber(value) {
   return new Intl.NumberFormat("en-SG").format(value);
 }
+
+export function everydayDrinks(rows) {
+  const dates = new Set(rows.map(row => row.date));
+  const drinks = new Map();
+  for (const { date, drink } of rows) {
+    const name = drink.trim();
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (!drinks.has(key)) drinks.set(key, { name, days: new Set() });
+    drinks.get(key).days.add(date);
+  }
+  return [...drinks.values()]
+    .filter(item => item.days.size === dates.size)
+    .map(item => item.name);
+}
