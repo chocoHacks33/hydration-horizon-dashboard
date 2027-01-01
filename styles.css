@@ -262,3 +262,13 @@ footer {
     flex-direction: column;
   }
 }
+
+.table-wrap:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -3px;
+}
+
+#scroll-help {
+  font-size: 0.9rem;
+  margin-block: 0.5rem;
+}
