@@ -36,3 +36,25 @@ function renderRows(drinks) {
 
 renderSummary(sampleDrinks);
 renderRows(sampleDrinks);
+
+if (typeof ResizeObserver !== "undefined") {
+  const viewport = document.querySelector(".table-wrap");
+  const hint = document.querySelector("#scroll-help");
+
+  function updateScrollHelp() {
+    const overflow = viewport.scrollWidth > viewport.clientWidth;
+    hint.hidden = !overflow;
+    if (overflow) {
+      viewport.tabIndex = 0;
+      viewport.setAttribute("aria-describedby", hint.id);
+    } else {
+      viewport.removeAttribute("tabindex");
+      viewport.removeAttribute("aria-describedby");
+    }
+  }
+
+  updateScrollHelp();
+  const observer = new ResizeObserver(updateScrollHelp);
+  observer.observe(viewport);
+  observer.observe(viewport.querySelector("table"));
+}
